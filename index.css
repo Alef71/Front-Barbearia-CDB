@@ -1,0 +1,287 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #121212; 
+    background-image: url('imagens/fundo.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+}
+
+/* Container simulando a tela do celular */
+.app-container {
+    width: 100%;
+    max-width: 400px; 
+    min-height: 100vh;
+    background-color: rgba(18, 18, 18, 0.85); 
+    padding-bottom: 30px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.8); 
+}
+
+/* Header */
+header {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-bottom: 1px solid #333;
+}
+
+.menu-icon {
+    color: #D2A654; /* Dourado */
+    font-size: 24px;
+    margin-right: 15px;
+    cursor: pointer;
+}
+
+header h1 {
+    font-size: 18px;
+    color: #fff;
+}
+
+/* Conteúdo Principal */
+main {
+    padding: 20px;
+}
+
+/* --- CONFIGURAÇÃO PARA CELULAR (EMPILHADA) --- */
+.top-section {
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 25px; 
+}
+
+/* Coluna Esquerda (Logo e Botão) */
+.top-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%; 
+}
+
+.logo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 2px solid #D2A654;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+.top-left h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.btn-novo {
+    background-color: #D2A654;
+    color: #000;
+    border: none;
+    padding: 12px 20px; 
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    max-width: 250px; /* Não deixa o botão esticar demais */
+}
+
+/* Coluna Direita (Calendário) */
+.top-right {
+    width: 100%; 
+    display: flex;
+    flex-direction: column;
+}
+
+.title-agenda-right {
+    font-size: 20px;
+    margin-bottom: 10px;
+    align-self: flex-start;
+}
+
+.calendar-box {
+    background-color: #1a1a1a;
+    border: 1px solid #D2A654;
+    border-radius: 8px;
+    padding: 15px; 
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+    font-size: 16px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.calendar-header i {
+    cursor: pointer;
+    color: #D2A654;
+    padding: 5px 10px; 
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    text-align: center;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.day-name {
+    color: #888;
+    margin-bottom: 5px;
+}
+
+.day {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin: 0 auto;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: 0.2s;
+}
+
+.day.selected {
+    background-color: #D2A654;
+    color: #000;
+    font-weight: bold;
+}
+
+/* Espaços vazios antes do dia 1 de cada mês */
+.day.empty {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Dias bloqueados (Domingos e Passados) */
+.day.disabled {
+    color: #444; 
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Formulários */
+.form-group {
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.form-group label {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 8px;
+    color: #ccc;
+    font-weight: bold;
+}
+
+.custom-input {
+    width: 100%;
+    padding: 14px; 
+    background-color: rgba(0, 0, 0, 0.6);
+    border: 1px solid #D2A654;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 16px;
+    outline: none;
+    appearance: none;
+}
+
+.select-wrapper {
+    position: relative;
+}
+
+.select-wrapper::after {
+    content: '\25BC';
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    color: #D2A654;
+    pointer-events: none;
+}
+
+/* Slots de Horário */
+.time-slots {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 250px; 
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.time-slots::-webkit-scrollbar {
+    width: 5px;
+}
+.time-slots::-webkit-scrollbar-thumb {
+    background: #D2A654;
+    border-radius: 10px;
+}
+
+.time-slot {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 15px; 
+    background-color: rgba(0, 0, 0, 0.6);
+    border: 1px solid #555;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 15px;
+}
+
+.time-slot.selected {
+    border-color: #D2A654;
+    background-color: rgba(210, 166, 84, 0.2);
+}
+
+.time-slot span:last-child {
+    font-weight: bold;
+}
+
+/* Botão WhatsApp */
+.btn-whatsapp {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(180deg, #4FCE5D 0%, #25D366 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 30px;
+    box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CDB Barbearia</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <i class="fas fa-bars menu-icon"></i>
+            <h1>Barbearia Clube dos Barbas</h1>
+        </header>
+
+        <main>
+            <div class="top-section">
+                <div class="top-left">
+                    <img src="imagens/logo.jpeg" alt="Clube dos Barbas" class="logo">
+                    <h2></h2>
+                    <button class="btn-novo">Marcar Horario</button>
+                </div>
+
+                <div class="top-right">
+                    <h2 class="title-agenda-right">Agenda</h2>
+                    <div class="calendar-box">
+                        <div class="calendar-header">
+                            <i class="fas fa-chevron-left" id="prev-month"></i>
+                            <span id="mes-atual">Março 2026</span>
+                            <i class="fas fa-chevron-right" id="next-month"></i>
+                        </div>
+                        <div class="calendar-grid">
+                            <div class="day-name">D</div><div class="day-name">S</div><div class="day-name">T</div><div class="day-name">Q</div><div class="day-name">Q</div><div class="day-name">S</div><div class="day-name">S</div>
+                        </div>
+                        <div class="calendar-days" id="calendar-days"></div>
+                    </div>
+                    <input type="hidden" id="data-selecionada" value="">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Escolher Barbeiro</label>
+                <div class="select-wrapper">
+                    <select id="barbeiro" class="custom-input">
+                        <option value="Álef Amaral">Álef Amaral</option>
+                        <option value="Patricio Candido">Patricio Candido</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Escolher Serviço</label>
+                <div class="select-wrapper">
+                    <select id="servico" class="custom-input">
+                        <option value="Barba - R$ 10,00">Barba - R$ 10,00</option>
+                        <option value="Corte + Barba - R$ 30,00">Corte + Barba - R$ 30,00</option>
+                        <option value="Corte Soldado - R$ 15,00">Corte Soldado - R$ 15,00</option>
+                        <option value="Corte Social - R$ 18,00">Corte Social - R$ 18,00</option>
+                        <option value="Corte Degrade - R$ 20,00">Corte Degradê - R$ 20,00</option>
+                        <option value="Corte Social na tesoura - R$ 23,00">Corte Social na tesoura - R$ 23,00</option>
+                        <option value="Alisante - R$ 30,00">Alisante - R$ 30,00</option>
+                        <option value="Botox - R$ 60,00">Botox - R$ 60,00</option>
+                        <option value="Pigmentação de Preto - R$ 25,00">Pigmentação de Preto - R$ 25,00</option>
+                        <option value="Luzes - R$ 40,00">Luzes - R$ 40,00</option>
+                        <option value="Platinado - R$ 70,00">Platinado - R$ 70,00</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Escolher Horário</label>
+                <div class="time-slots" id="time-slots">
+                    <div class="time-slot" data-time="07:00"><span>Disponível</span><span>07:00</span></div>
+                    <div class="time-slot" data-time="07:30"><span>Disponível</span><span>07:30</span></div>
+                    <div class="time-slot" data-time="08:00"><span>Disponível</span><span>08:00</span></div>
+                    <div class="time-slot" data-time="08:30"><span>Disponível</span><span>08:30</span></div>
+                    <div class="time-slot" data-time="09:00"><span>Disponível</span><span>09:00</span></div>
+                    <div class="time-slot" data-time="09:30"><span>Disponível</span><span>09:30</span></div>
+                    <div class="time-slot" data-time="10:00"><span>Disponível</span><span>10:00</span></div>
+                    <div class="time-slot" data-time="10:30"><span>Disponível</span><span>10:30</span></div>
+                    <div class="time-slot" data-time="11:00"><span>Disponível</span><span>11:00</span></div>
+                    <div class="time-slot" data-time="11:30"><span>Disponível</span><span>11:30</span></div>
+                    <div class="time-slot" data-time="12:00"><span>Disponível</span><span>12:00</span></div>
+                    <div class="time-slot" data-time="12:30"><span>Disponível</span><span>12:30</span></div>
+                    <div class="time-slot" data-time="13:00"><span>Disponível</span><span>13:00</span></div>
+                    <div class="time-slot" data-time="13:30"><span>Disponível</span><span>13:30</span></div>
+                    <div class="time-slot" data-time="14:00"><span>Disponível</span><span>14:00</span></div>
+                    <div class="time-slot" data-time="14:30"><span>Disponível</span><span>14:30</span></div>
+                    <div class="time-slot" data-time="15:00"><span>Disponível</span><span>15:00</span></div>
+                    <div class="time-slot" data-time="15:30"><span>Disponível</span><span>15:30</span></div>
+                    <div class="time-slot" data-time="16:00"><span>Disponível</span><span>16:00</span></div>
+                    <div class="time-slot" data-time="16:30"><span>Disponível</span><span>16:30</span></div>
+                    <div class="time-slot" data-time="17:00"><span>Disponível</span><span>17:00</span></div>
+                    <div class="time-slot" data-time="17:30"><span>Disponível</span><span>17:30</span></div>
+                    <div class="time-slot" data-time="18:00"><span>Disponível</span><span>18:00</span></div>
+                    <div class="time-slot" data-time="18:30"><span>Disponível</span><span>18:30</span></div>
+                </div>
+            </div>
+
+            <button id="btn-whatsapp" class="btn-whatsapp">
+                <i class="fab fa-whatsapp"></i> Agendar pelo WhatsApp
+            </button>
+        </main>
+    </div>
+    <script src="index.js"></script>
+</body>
+</html>
